@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/model-provider-probe.schema.json",
+  "title": "FarmWeave Model Provider Probe Result",
+  "description": "Bounded connection-probe result. No model prompt or observation is sent during a probe.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider", "reachable", "configured", "model_configured", "model_available", "status", "error_code", "note"],
+  "properties": {
+    "provider": {"type": "string", "enum": ["mock", "openai", "ollama"]},
+    "reachable": {"type": "boolean"},
+    "configured": {"type": "boolean"},
+    "model_configured": {"type": "boolean"},
+    "model_available": {"type": ["boolean", "null"]},
+    "status": {"type": "string", "enum": ["READY", "REACHABLE", "MODEL_NOT_LISTED", "MODEL_NOT_INSTALLED", "NOT_CONFIGURED", "UNAVAILABLE"]},
+    "models_listed": {"type": "integer", "minimum": 0},
+    "error_code": {"type": ["string", "null"]},
+    "note": {"type": "string", "maxLength": 500}
+  }
+}

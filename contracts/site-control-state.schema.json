@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/site-control-state.schema.json",
+  "title": "FarmWeave Local Software Dispatch Inhibit",
+  "description": "Local software gate for new FarmWeave command reservations. This is not a physical emergency-stop function.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dispatch_inhibited",
+    "state",
+    "reason",
+    "changed_by",
+    "updated_at",
+    "scope",
+    "physical_estop_available",
+    "physical_stop_claim",
+    "note"
+  ],
+  "properties": {
+    "dispatch_inhibited": {
+      "type": "boolean"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "INHIBITED",
+        "DISPATCH_ENABLED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "changed_by": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "const": "LOCAL_SOFTWARE_DISPATCH_ONLY"
+    },
+    "physical_estop_available": {
+      "const": false
+    },
+    "physical_stop_claim": {
+      "const": false
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

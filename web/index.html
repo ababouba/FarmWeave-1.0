@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="FarmWeave — Field Intelligence & Orchestration">
+  <title>FarmWeave — Field Intelligence & Orchestration</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/launch-guard.js" defer></script>
+</head>
+<body>
+  <section class="auth-gate" id="authGate" hidden aria-labelledby="authGateTitle">
+    <div class="auth-gate-card">
+      <img src="assets/brand/farmweave-mark-light.svg" alt="FarmWeave" class="auth-gate-logo">
+      <div class="auth-gate-eyebrow">FARMWEAVE / LOCAL IDENTITY</div>
+      <h1 id="authGateTitle">FarmWeave access</h1>
+      <p class="auth-gate-intro" id="authGateIntro">Sign in to the local workspace.</p>
+      <div id="authGateContent"></div>
+      <div class="auth-gate-footnote" data-i18n="authLocalOnly">Local account security for the localhost workspace. Not production identity management.</div>
+    </div>
+  </section>
+  <section class="launch-help" id="launchHelp" hidden aria-labelledby="launchHelpTitle">
+    <div class="launch-help-card">
+      <img src="assets/brand/farmweave-mark-light.svg" alt="FarmWeave" class="launch-help-logo">
+      <div class="launch-help-eyebrow">FARMWEAVE / LOCAL WORKSPACE</div>
+      <h1 id="launchHelpTitle">Start FarmWeave before opening the workspace</h1>
+      <p class="launch-help-lead">This page was opened directly from your files. The complete application needs its local Python server for the dashboard, database and device simulators.</p>
+      <div class="launch-help-steps">
+        <div><span>01</span><p>Close this tab.</p></div>
+        <div><span>02</span><p>Open the extracted <strong>FarmWeave</strong> project folder.</p></div>
+        <div><span>03</span><p>Double-click <strong>start_windows.bat</strong> in the main folder — not <strong>web/index.html</strong>.</p></div>
+        <div><span>04</span><p>Your browser will open the running workspace at <code>http://127.0.0.1:8765</code>.</p></div>
+      </div>
+      <div class="launch-help-note"><strong>Keep the black terminal window open</strong> while using FarmWeave. Press Ctrl+C in it when you want to stop the local server.</div>
+      <div class="launch-help-languages">打开主文件夹中的 <strong>start_windows.bat</strong> 启动应用。 | شغّل <strong>start_windows.bat</strong> من المجلد الرئيسي لبدء التطبيق.</div>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand-lockup">
+        <img src="assets/brand/farmweave-mark.svg" alt="FarmWeave" class="brand-mark">
+        <div class="brand-copy">
+          <span class="brand-name">FarmWeave</span>
+          <span class="brand-caption" data-i18n="brandCaption">FIELD INTELLIGENCE</span>
+        </div>
+      </div>
+
+      <div class="nav-group-label" data-i18n="workspaceLabel">WORKSPACE</div>
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-item is-active" type="button" data-page="overview">
+          <span class="nav-glyph glyph-grid" aria-hidden="true"></span><span data-i18n="navOverview">Overview</span>
+        </button>
+        <button class="nav-item" type="button" data-page="assets">
+          <span class="nav-glyph glyph-nodes" aria-hidden="true"></span><span data-i18n="navAssets">Assets & devices</span>
+        </button>
+        <button class="nav-item" type="button" data-page="robot-connect">
+          <span class="nav-glyph glyph-orbit" aria-hidden="true"></span><span data-i18n="navRobotConnect">Robot Connect</span>
+        </button>
+        <button class="nav-item" type="button" data-page="capabilities">
+          <span class="nav-glyph glyph-cube" aria-hidden="true"></span><span data-i18n="navCapabilities">Capabilities & skills</span>
+        </button>
+        <button class="nav-item" type="button" data-page="missions">
+          <span class="nav-glyph glyph-route" aria-hidden="true"></span><span data-i18n="navMissions">Missions & tasks</span>
+          <span class="nav-count" id="missionNavCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-page="observations">
+          <span class="nav-glyph glyph-pulse" aria-hidden="true"></span><span data-i18n="navObservations">Observations</span>
+        </button>
+        <button class="nav-item" type="button" data-page="evidence">
+          <span class="nav-glyph glyph-history" aria-hidden="true"></span><span data-i18n="navEvidence">Evidence & claims</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label nav-group-spaced" data-i18n="intelligenceLabel">INTELLIGENCE</div>
+      <nav class="main-nav">
+        <button class="nav-item" type="button" data-page="agents">
+          <span class="nav-glyph glyph-orbit" aria-hidden="true"></span><span data-i18n="navAgents">Agent gateway</span>
+        </button>
+        <button class="nav-item" type="button" data-page="models">
+          <span class="nav-glyph glyph-cube" aria-hidden="true"></span><span data-i18n="navModels">Model gateway</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label nav-group-spaced" data-i18n="systemLabel">SYSTEM</div>
+      <nav class="main-nav">
+        <button class="nav-item" type="button" data-page="safety">
+          <span class="nav-glyph glyph-settings" aria-hidden="true"></span><span data-i18n="navSafety">Safety & stop control</span>
+        </button>
+        <button class="nav-item" type="button" data-page="activity">
+          <span class="nav-glyph glyph-history" aria-hidden="true"></span><span data-i18n="navActivity">Activity & audit</span>
+        </button>
+        <button class="nav-item" type="button" data-page="settings">
+          <span class="nav-glyph glyph-settings" aria-hidden="true"></span><span data-i18n="navSettings">Settings & integrations</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="operator-profile">
+          <div class="avatar" id="sessionAvatar">FW</div>
+          <div class="operator-meta">
+            <strong id="sessionDisplayName" data-i18n="localOperator">Local operator</strong>
+            <span id="sessionRole" data-i18n="developmentWorkspace">Development workspace</span>
+          </div>
+          <button class="session-logout" id="logoutButton" type="button" title="Sign out" data-i18n="authLogout">Sign out</button>
+          <span class="presence-dot" title="Local session"></span>
+        </div>
+        <div class="sidebar-build"><span data-i18n="buildLabel">BUILD</span> <span>0.17.2a1 · LOCAL</span></div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button id="mobileMenu" class="icon-button menu-button" type="button" aria-label="Open navigation" title="Open navigation">
+            <span class="menu-lines"></span>
+          </button>
+          <div class="breadcrumb"><span data-i18n="breadcrumbWorkspace">Workspace</span><span class="breadcrumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+        </div>
+        <div class="topbar-end">
+          <div class="connection-state"><span class="state-dot" id="apiStateDot"></span><span id="apiStateText" data-i18n="connecting">Connecting</span></div>
+          <span class="environment-chip"><span class="chip-dot"></span><span data-i18n="demoEnvironment">DEMO ENVIRONMENT</span></span>
+          <label class="language-select-wrap" aria-label="Language">
+            <span class="language-symbol">文</span>
+            <select id="languageSelect" class="language-select">
+              <option value="en">English</option>
+              <option value="zh-CN">简体中文</option>
+              <option value="ar">العربية</option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <div class="demo-mode-banner" id="demoModeBanner" hidden></div>
+
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <div class="loading-state" id="loadingState">
+          <span class="loader-ring"></span><span data-i18n="loadingWorkspace">Loading workspace…</span>
+        </div>
+        <section class="page-root" id="pageRoot" hidden></section>
+      </main>
+
+      <footer class="footer-bar">
+        <span>FARMWEAVE <span class="footer-divider">/</span> <span data-i18n="footerTagline">FIELD INTELLIGENCE & ORCHESTRATION</span></span>
+        <span class="footer-right"><span data-i18n="footerDataMode">All displayed device data is simulated</span><span class="footer-divider">·</span><span id="lastUpdated">—</span></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="app-dialog" id="appDialog" aria-labelledby="dialogTitle">
+    <form method="dialog" id="dialogForm">
+      <div class="dialog-head"><div><div class="eyebrow" data-i18n="dialogEyebrow">FARMWEAVE / WORKSPACE</div><h2 id="dialogTitle">Register asset</h2></div><button class="icon-button" data-action="cancel-dialog" aria-label="Close dialog" type="button">×</button></div>
+      <div id="dialogBody"></div>
+      <div class="dialog-actions" id="dialogActions"></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,1 @@
+"""FarmWeave modular monolith."""

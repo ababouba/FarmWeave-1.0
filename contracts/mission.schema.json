@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/mission.schema.json",
+  "title": "FarmWeave Mission Record",
+  "type": "object",
+  "required": ["id", "title", "mission_type", "status", "source_observation_id", "summary", "version"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "mission_type": {"type": "string"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "VALIDATING", "WAITING_APPROVAL", "READY", "RESERVED", "DISPATCHED", "ACCEPTED", "RUNNING", "PAUSED_SAFE", "INTERRUPTED", "BLOCKED", "FAILED", "UNKNOWN", "VERIFYING", "COMPLETED", "CANCELLED", "EXPIRED"]},
+    "source_observation_id": {"type": "string"},
+    "assigned_asset_id": {"type": ["string", "null"]},
+    "summary": {"type": "string"},
+    "version": {"type": "integer", "minimum": 1}
+  },
+  "additionalProperties": true
+}

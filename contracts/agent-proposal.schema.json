@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/agent-proposal.schema.json",
+  "title": "FarmWeave Agent Proposal",
+  "type": "object",
+  "required": ["proposal_id", "agent_id", "observation_id", "triggered", "authority", "requires_human_approval", "evidence_class"],
+  "properties": {
+    "proposal_id": {"type": "string"},
+    "agent_id": {"type": "string"},
+    "observation_id": {"type": "string"},
+    "triggered": {"type": "boolean"},
+    "recommended_skill": {"type": ["string", "null"]},
+    "target_asset_id": {"type": ["string", "null"]},
+    "reason": {"type": "string"},
+    "authority": {"const": "ADVISORY_ONLY"},
+    "requires_human_approval": {"const": true},
+    "rule": {"type": "object"},
+    "evidence_class": {"type": "string"}
+  },
+  "additionalProperties": true
+}

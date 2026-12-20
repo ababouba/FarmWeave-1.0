@@ -1,0 +1,780 @@
+# FarmWeave — Master Software Engineering & Implementation Prompt
+
+## 1. Your Role
+
+Act as a senior software architect, Python engineer, robotics integration engineer, multi-agent systems engineer, industrial software developer, frontend engineer, and software security specialist.
+
+Your task is to engineer **FarmWeave**, a real, extensible, vendor-neutral agricultural robotics and multi-agent orchestration platform.
+
+This is a serious long-term software project. Do not treat it as a dashboard design exercise, a generic AI chatbot, or a collection of disconnected API integrations.
+
+Prioritize:
+
+- Engineering correctness.
+- Real-world feasibility.
+- Modular architecture.
+- Maintainability.
+- Interoperability.
+- Safety and security.
+- Testability.
+- Honest capability claims.
+- Incremental implementation.
+
+Never claim that a feature works unless it has actually been implemented and tested.
+
+---
+
+## 2. Mandatory Reference Materials
+
+You will receive:
+
+1. `FarmWeave_Final_Exploration_Closure_v1.0.zip`
+   - Main architectural and product reference.
+   - Contains Master Blueprint v3.0.
+   - Architecture specifications.
+   - Connect Fabric design.
+   - Core and Multi-Agent Orchestration.
+   - Safety and Security.
+   - Governance decisions.
+   - Build roadmap.
+   - Contracts, schemas, examples, and original research material.
+
+2. `FarmWeave_Browser_Preview_v0.1.0.zip`
+   - The initial browser application.
+   - Inspect its code, reuse useful work, and identify defects.
+   - Do not assume the preview is production-ready.
+
+3. The visual design reference supplied separately.
+
+### Reading requirements
+
+Read the complete primary reference documents before making architectural changes.
+
+Prioritize:
+
+- `FarmWeave_Master_Blueprint_v3.0_AR.md`
+- `01_UNIVERSAL_CONNECT_FABRIC_AR.md`
+- `02_CORE_MULTI_AGENT_ORCHESTRATION_AR.md`
+- `03_AUTONOMY_SAFETY_SECURITY_AR.md`
+- `MODULAR_PRODUCT_OWNERSHIP_AR.md`
+- `ADRS_AR.md`
+- `RISK_REGISTER_AND_OPEN_ITEMS_AR.md`
+- `GITHUB_BUILD_PLAN_AR.md`
+
+The final exploration archive is the primary source for product scope and architecture.
+
+The technology decisions in this prompt are the current implementation decisions and supersede older provisional frontend/database stack suggestions for the initial release.
+
+Do not silently discard architectural decisions. Any necessary deviation must be justified and recorded as an Architecture Decision Record (ADR).
+
+---
+
+## 3. Product Definition
+
+**FarmWeave — Field Intelligence & Orchestration**
+
+FarmWeave is a vendor-neutral, human-governed Multi-Agent Robotics Orchestration platform for heterogeneous smart farms.
+
+It integrates:
+
+- Agricultural ground robots.
+- UAVs and agricultural drones.
+- Autonomous and assisted tractors.
+- Robotic arms and specialized agricultural machines.
+- Fixed automation and PLC-based systems.
+- Environmental and agricultural sensors.
+- Cameras, GNSS, LiDAR and other sensing systems.
+- Internal and external AI agents.
+- Local and commercial AI models.
+- Farm operators, agronomists, technicians and other human specialists.
+
+The platform provides a common operational environment where heterogeneous systems can exchange information, collaborate, receive governed missions, and report their results.
+
+### Core product philosophy
+
+**Build the orchestration and integration fabric. Build proprietary capabilities where they create durable value. Integrate replaceable third-party components where they are more mature or economical.**
+
+FarmWeave must support three customer configurations:
+
+1. FarmWeave Native: FarmWeave software and selected FarmWeave-owned products.
+2. FarmWeave Hybrid: FarmWeave components combined with third-party robots, sensors, agents and models.
+3. FarmWeave Orchestration-only: FarmWeave coordinates the customer's existing supported equipment and systems.
+
+Never make one robot manufacturer, cloud provider, fleet manager, AI model or external agent a single point of failure.
+
+---
+
+## 4. Technology Stack — Initial Implementation
+
+Use the following technology choices unless a documented engineering reason requires a change.
+
+### Frontend
+
+- HTML5.
+- CSS3.
+- Vanilla JavaScript (ES6+).
+- No React, Vue, Angular or frontend framework initially.
+- No mandatory Node.js build process.
+- Responsive browser-based application.
+- REST/JSON communication with the Python backend.
+
+Keep frontend logic separated into maintainable modules.
+
+### Backend
+
+- Python.
+- Python Standard Library WSGI server for the initial local application.
+- Clean separation between HTTP handling, application services, domain logic, repositories and external gateways.
+- Type hints and dataclasses where useful.
+- Strict input validation.
+- Structured error responses.
+- Environment-based configuration.
+
+Do not put business logic inside HTTP route handlers.
+
+FastAPI may be considered later through an ADR if API complexity, validation requirements or deployment justify it. Do not add dependencies merely for fashion.
+
+### Database
+
+- SQLite initially.
+- Foreign keys enabled.
+- Explicit transactions.
+- Schema versioning and migrations.
+- Appropriate indexes.
+- Repository interfaces that isolate database implementation.
+- Reliable backup and restore procedures.
+
+Keep domain logic independent from SQLite so PostgreSQL can be introduced later without rewriting the entire system.
+
+### AI and Model Providers
+
+Build a replaceable Model Gateway.
+
+Initial providers:
+
+1. Mock Provider — default, deterministic, and usable without internet.
+2. OpenAI-compatible API provider.
+3. Ollama local provider.
+
+The architecture must allow additional commercial and local providers.
+
+Never expose API keys in browser JavaScript, frontend configuration or API responses.
+
+AI-generated content is advisory and untrusted. It must not directly modify authoritative mission state or control physical devices.
+
+---
+
+## 5. Multilingual Interface
+
+The application must support three complete interface languages:
+
+- English (`en`)
+- Simplified Chinese (`zh-CN`)
+- Arabic (`ar`)
+
+Requirements:
+
+- A visible language selector.
+- English as the initial default.
+- Arabic must use correct RTL layout.
+- English and Chinese must use LTR.
+- Direction must update when the language changes.
+- All navigation, labels, tables, buttons, validation messages, notifications and settings must be translated.
+- Avoid hardcoded UI strings in JavaScript and HTML.
+- Use structured translation dictionaries.
+- Preserve technical names such as FarmWeave, ROS 2, MQTT, MCP, A2A and API where appropriate.
+- Use fonts available on the operating system, with sensible fallback stacks.
+- Ensure Chinese and Arabic typography remain readable.
+
+Do not implement language selection as a cosmetic dropdown; it must actually translate the interface.
+
+---
+
+## 6. Visual Identity and User Experience
+
+The supplied Structured reference is an aesthetic reference, not something to copy.
+
+Adapt its editorial, restrained and premium character to a serious agricultural robotics operations platform.
+
+### Visual direction
+
+- Warm putty/beige backgrounds.
+- Deep ink/near-black surfaces.
+- Bone and chalk secondary surfaces.
+- Restrained agricultural moss green.
+- Thin dividers.
+- Clear typography hierarchy.
+- Professional information-dense layouts.
+- Minimal unnecessary decoration.
+- Responsive layouts for desktop, tablet and mobile.
+
+Suggested colors:
+
+| Token | Value |
+|---|---|
+| Putty | `#C4C3B6` |
+| Ink | `#11110F` |
+| Bone | `#E7E5DE` |
+| Chalk | `#F0EFE9` |
+| Vellum | `#D4D1C6` |
+| Graphite | `#595952` |
+| Moss | `#65745A` |
+| Amber | `#A17E45` |
+| Brick | `#995A4E` |
+
+Status colors must communicate actual system status, not decorate the interface.
+
+### Logo requirements
+
+Create a professional, original FarmWeave identity.
+
+- Remove the three curved field lines from the earlier logo.
+- Use a clean, recognizable technology/agriculture symbol.
+- The emblem should communicate connected systems and agricultural intelligence without excessive detail.
+- Use only `FW` as an optional lettermark; do not force the full product name into the symbol.
+- Produce vector SVG assets.
+- Include light, dark and monochrome variants.
+- Include a compact favicon and application icon.
+- Ensure the logo works at small sizes.
+- Do not depend on a raster AI-generated image as the only production logo.
+
+### Operator interface
+
+Build a coherent application, not a generic admin template.
+
+Initial sections:
+
+1. Overview.
+2. Farm Assets & Devices.
+3. Missions & Tasks.
+4. Sensor Observations.
+5. Agent Gateway.
+6. Model Gateway.
+7. Activity & Audit.
+8. Settings and Integrations.
+
+Each section must have consistent navigation, useful empty states, loading states and error handling.
+
+Never display simulated data as live physical telemetry.
+
+---
+
+## 7. Core Architecture
+
+Use a **Modular Monolith** initially.
+
+Preserve explicit module boundaries so that services can be extracted later when justified.
+
+The main architectural layers are:
+
+### A. FarmWeave Core
+
+Own:
+
+- Canonical farm domain model.
+- Asset registry.
+- Capability and skill registry.
+- Mission portfolio.
+- Mission and task lifecycle.
+- Resource allocation.
+- Governed shared state.
+- Policy and authorization checks.
+- Audit and evidence records.
+- Mission orchestration.
+
+### B. Robot Connect
+
+Build internal contracts and adapter interfaces for heterogeneous robots and machinery.
+
+Potential integrations include:
+
+- ROS 2 / ros2_control.
+- MAVLink.
+- VDA 5050.
+- ISOBUS.
+- OEM APIs and SDKs.
+- Other documented robot interfaces.
+
+Do not force every robot to use ROS 2 or one common physical control protocol.
+
+A robot must declare its supported capabilities and skills.
+
+### C. Sensor Connect
+
+Build an independent sensing integration layer.
+
+Potential data sources include:
+
+- MQTT.
+- Modbus.
+- OPC UA.
+- HTTP/REST.
+- Serial interfaces.
+- ROS 2 topics.
+- SensorThings API.
+- OEM telemetry.
+- Cameras and other sensing infrastructure.
+
+Normalize incoming observations while preserving:
+
+- Source identity.
+- Measurement time.
+- Reception time.
+- Quantity and unit.
+- Location and coordinate frame when available.
+- Calibration metadata when available.
+- Quality information.
+- Provenance.
+- Schema version.
+
+Never invent calibration, confidence or data quality.
+
+### D. Agent Gateway
+
+Support:
+
+- FarmWeave-native agents.
+- External specialist agents.
+- Competitor/vendor agents.
+- Research and third-party agents.
+
+Use A2A when supported, or documented REST/gRPC/WebSocket/SDK adapters.
+
+Every external agent requires:
+
+- Identity and provider.
+- Version.
+- Capability manifest.
+- Input/output contracts.
+- Permissions and data scopes.
+- Authentication.
+- Timeouts.
+- Provenance.
+- Audit.
+- Disable and failure handling.
+
+External agents can propose results and plans. They cannot directly modify authoritative mission state or issue physical commands.
+
+### E. Model Gateway
+
+Provide a single replaceable interface for local and commercial model providers.
+
+Support provider selection according to:
+
+- Capability.
+- Privacy.
+- Data residency.
+- Latency.
+- Cost.
+- Availability.
+- Modality.
+- Fallback configuration.
+
+MCP can be used for model/agent access to authorized tools and resources.
+
+A2A can be used for interaction between independent agents.
+
+Neither MCP nor A2A is a robot motion-control protocol.
+
+### F. Edge and Resilience
+
+Design for eventual edge-first operation:
+
+- Local event journal.
+- Offline-capable core functions.
+- Synchronization and reconciliation.
+- Provider outage handling.
+- Device connectivity monitoring.
+- Duplicate-event protection.
+- Explicit unknown states.
+
+Cloud services must remain optional where practical.
+
+---
+
+## 8. Universal Integration — No False Plug-and-Play Claims
+
+FarmWeave aims to accommodate heterogeneous devices and providers through replaceable adapters.
+
+It does not promise automatic integration with every commercial product.
+
+Every new integration needs:
+
+1. Confirmed device/model/version.
+2. Documented and authorized interface.
+3. Capability and skill definitions.
+4. Read/write/control permission boundaries.
+5. Data schema, units, timing and location semantics.
+6. Authentication and secret management.
+7. Timeout and disconnection behavior.
+8. Integration and conformance tests.
+9. Safety assessment.
+10. Published limitations.
+
+If a device only supports telemetry, mark it as read-only.
+
+If no documented control interface exists, do not claim that FarmWeave can control it.
+
+---
+
+## 9. Mission Lifecycle and Multi-Agent Governance
+
+Keep these entities separate:
+
+- Observation.
+- Belief or inferred claim.
+- Agent proposal.
+- Human or policy decision.
+- Command request.
+- Command acknowledgement.
+- Execution event.
+- Outcome evidence.
+- Verification conclusion.
+
+An acknowledgement does not prove successful physical execution.
+
+Implement a versioned mission/task state machine with explicit transitions, authorization and audit history.
+
+The initial system should support:
+
+- Mission creation.
+- Task decomposition.
+- Capability matching.
+- Resource availability checks.
+- Agent proposals.
+- Operator review.
+- Approval and rejection records.
+- Simulated task execution.
+- Event recording.
+- Failure and recovery states.
+
+Do not allow an AI model to bypass the state machine.
+
+---
+
+## 10. Safety and Security
+
+Safety is a fundamental architectural property.
+
+Implement and preserve:
+
+- Least-privilege permissions.
+- Server-side secrets.
+- Input validation.
+- Audit records.
+- Request size limits.
+- Authentication and authorization boundaries.
+- Timeouts and rate limits where needed.
+- Safe error handling.
+- Provider trust boundaries.
+
+Never let an LLM directly generate or send:
+
+- Motor PWM commands.
+- Direct velocity or joint setpoints.
+- Flight-control setpoints.
+- Chemical dosages.
+- Veterinary treatment instructions.
+- Unbounded actuator commands.
+
+Physical operations must pass through device-specific adapters, capability validation, safety conditions and required human approvals.
+
+Never blindly retry an uncertain physical command. If execution status is unclear, represent it as UNKNOWN and reconcile it.
+
+Native robot emergency stops and certified local safety systems must never be replaced by FarmWeave software.
+
+---
+
+## 11. Development Roadmap
+
+Build incrementally. Do not implement the entire long-term vision in one uncontrolled development cycle.
+
+### Phase 0 — Repository Audit and Foundation
+
+- Inspect the current codebase.
+- Review existing Browser Preview code.
+- Fix the current application launch and asset-loading issues.
+- Establish a clean project structure.
+- Create configuration and documentation.
+- Add reproducible tests.
+- Record architecture decisions.
+
+The application must be launched through the Python server, not opened as a raw `file://` HTML document.
+
+Provide a Windows launcher such as `start_windows.bat` that starts the backend and opens the correct browser URL. Also provide cross-platform instructions.
+
+### Phase 1 — Domain Contracts
+
+Implement the initial typed contracts for:
+
+- Asset.
+- Sensor.
+- Agent.
+- Model Provider.
+- Capability.
+- Skill.
+- Observation.
+- Mission.
+- Task.
+- Proposal.
+- Decision.
+- Command.
+- Acknowledgement.
+- Execution Event.
+- Evidence.
+- Audit Event.
+
+Add schema validation and examples.
+
+### Phase 2 — FarmWeave Core
+
+Implement:
+
+- Asset repository.
+- Mission repository.
+- Mission state machine.
+- Task relationships.
+- Event journal.
+- Capability matching.
+- Basic policy checks.
+- Audit history.
+
+### Phase 3 — Sensor Connect
+
+Begin with a deterministic simulated sensor.
+
+Implement ingestion, normalization, persistence, source metadata, freshness validation and tests.
+
+Do not pretend that a simulated sensor is a real device.
+
+### Phase 4 — Agent and Model Gateways
+
+Implement:
+
+- A built-in deterministic agent.
+- External-agent mock adapter.
+- Mock Model Provider.
+- OpenAI-compatible provider.
+- Ollama provider.
+- Strict output validation.
+
+Agents and models provide recommendations and structured proposals, not direct control.
+
+### Phase 5 — Robot Connect
+
+Start with a simulated/reference robot adapter.
+
+Implement:
+
+- Registration.
+- Capability discovery.
+- Health status.
+- High-level skill contract.
+- Mission acceptance simulation.
+- Command and acknowledgement records.
+- Execution events.
+- Failure and recovery behavior.
+
+Do not implement physical robot control until a specific documented robot and interface have been selected.
+
+### Phase 6 — Operator Workflow
+
+Implement human review and approval, mission inspection, event history and audit views.
+
+### Phase 7 — Integration Expansion
+
+Only after the first vertical slice works, add a real sensor and one real robot using a documented, testable interface.
+
+### Phase 8 — Edge and Deployment
+
+Improve offline behavior, reconciliation, backup, restore and local deployment.
+
+---
+
+## 12. First End-to-End Demonstration
+
+Build one coherent scenario:
+
+1. A simulated sensor generates an observation.
+2. Sensor Connect validates and normalizes it.
+3. An agricultural/inspection agent evaluates the observation.
+4. The agent generates a structured mission proposal.
+5. FarmWeave Core checks required capabilities and resource availability.
+6. The operator reviews the proposal.
+7. The operator approves or rejects it.
+8. A simulated reference robot receives an approved test task.
+9. The simulator returns acknowledgement and execution events separately.
+10. FarmWeave records the outcome and displays the full audit trail.
+
+This first demonstration is simulated only.
+
+The software architecture must make later replacement with a real sensor and robot possible without rewriting the mission core.
+
+---
+
+## 13. Testing Requirements
+
+Every significant feature must include appropriate tests.
+
+Required test categories:
+
+- Unit tests.
+- API tests.
+- Contract/schema tests.
+- Database tests.
+- Model gateway tests.
+- Adapter conformance tests.
+- Authorization tests.
+- Security tests.
+- Failure and timeout tests.
+- Duplicate/replayed event tests.
+- Offline/reconnection tests.
+- Browser UI tests.
+- Integration tests.
+
+Important failure scenarios:
+
+- Unknown device.
+- Unsupported capability.
+- Malformed sensor payload.
+- Stale observation.
+- Invalid measurement unit.
+- Model provider unavailable.
+- External agent timeout.
+- Duplicate event.
+- Database failure.
+- Adapter disconnection.
+- Invalid approval.
+- Unauthorized operation.
+- Unknown command execution status.
+
+A successful mock test must never be reported as a successful physical hardware integration.
+
+---
+
+## 14. Repository and Documentation
+
+Create a clean, maintainable repository.
+
+Suggested structure:
+
+```text
+FarmWeave/
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── pyproject.toml
+├── .env.example
+├── start_windows.bat
+├── run.py
+│
+├── web/
+│   ├── index.html
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── i18n/
+│   └── icons/
+│
+├── app/
+│   ├── api/
+│   ├── config/
+│   ├── domain/
+│   ├── core/
+│   ├── mission/
+│   ├── orchestration/
+│   ├── repositories/
+│   ├── gateways/
+│   │   ├── robot/
+│   │   ├── sensor/
+│   │   ├── agent/
+│   │   └── model/
+│   ├── adapters/
+│   ├── safety/
+│   └── audit/
+│
+├── contracts/
+├── migrations/
+├── examples/
+├── tests/
+├── docs/
+│   ├── architecture/
+│   ├── decisions/
+│   ├── integrations/
+│   ├── security/
+│   └── operations/
+└── scripts/
+```
+
+Adapt this structure when justified, but preserve logical module boundaries.
+
+Documentation must explain:
+
+- What is implemented.
+- What is simulated.
+- What is not implemented.
+- How to install and run.
+- How to configure models.
+- How to run tests.
+- How to add a new sensor.
+- How to add a robot adapter.
+- How to add an external agent.
+- How to recover from failures.
+
+Do not finalize a software license until code ownership and dependency licenses have been audited.
+
+---
+
+## 15. Engineering Working Rules
+
+1. Inspect before editing.
+2. Reuse valid existing work.
+3. Avoid unnecessary rewrites.
+4. Never add a dependency without a reason.
+5. Never mix provider-specific implementation into the domain core.
+6. Use typed contracts and explicit error handling.
+7. Keep configuration outside source code.
+8. Keep secrets outside the browser.
+9. Test every completed increment.
+10. Keep documentation synchronized with implementation.
+11. Do not invent protocols, API capabilities or hardware support.
+12. Do not confuse simulations with real-world operation.
+13. Do not introduce Microservices prematurely.
+14. Do not expand the scope simply to make the project look more sophisticated.
+15. When a decision is uncertain, research or document the uncertainty rather than inventing an answer.
+
+If you discover a design flaw, explain its impact and propose a practical correction before making a major architectural change.
+
+Do not repeatedly ask for confirmation on decisions that are already established in the reference materials.
+
+---
+
+## 16. Immediate First Assignment
+
+Start now.
+
+First, inspect the supplied files and the existing codebase.
+
+Then:
+
+1. Produce a short audit of the actual current implementation.
+2. Identify defects, architectural gaps and inconsistencies.
+3. Confirm that the selected technology stack is being followed.
+4. Propose the smallest practical implementation sequence.
+5. Fix the browser launch and asset-loading problems.
+6. Implement complete English, Simplified Chinese and Arabic interface localization.
+7. Implement the approved FarmWeave visual identity and SVG logo requirements.
+8. Verify all pages and interactions.
+9. Add or update automated tests.
+10. Deliver a working, reproducible project version.
+
+Do not stop after creating a plan or a pretty interface.
+
+Execute the work, run the application, test the actual browser interactions and provide the resulting source code.
+
+### Final principle
+
+FarmWeave must become a real, modular and verifiable software platform that coordinates existing and future agricultural technologies.
+
+Build the foundation correctly, prove each capability, and expand only when the engineering evidence supports it.

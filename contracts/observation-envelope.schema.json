@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/observation-envelope.schema.json",
+  "title": "FarmWeave Observation Envelope",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "source_id",
+    "asset_id",
+    "observed_at",
+    "received_at",
+    "quantity",
+    "value",
+    "unit",
+    "quality_flags",
+    "provenance",
+    "schema_version",
+    "evidence_class"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quantity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "calibration_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "evidence_class": {
+      "enum": [
+        "SIMULATED",
+        "SIL",
+        "HIL",
+        "LAB_PHYSICAL",
+        "FARM_PILOT",
+        "PRODUCTION",
+        "EXTERNAL_REPORTED"
+      ],
+      "description": "EXTERNAL_REPORTED means received from an external adapter; source identity and physical calibration are not independently verified by FarmWeave."
+    }
+  },
+  "additionalProperties": false
+}

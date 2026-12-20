@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/capability-manifest.schema.json",
+  "title": "FarmWeave Capability Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["capability_id", "version", "evidence_class", "execution_scope"],
+  "properties": {
+    "capability_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.:-]{2,63}$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "title": {"type": "string", "maxLength": 120},
+    "description": {"type": "string", "maxLength": 500},
+    "evidence_class": {"enum": ["SIMULATED", "EXTERNAL_REPORTED", "VERIFIED"]},
+    "execution_scope": {"enum": ["LOCAL_SIMULATOR_ONLY", "READ_ONLY", "PHYSICAL_UNVERIFIED", "PHYSICAL_VERIFIED"]}
+  }
+}

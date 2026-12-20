@@ -1,0 +1,15 @@
+{
+  "integration_id": "RINT-REPLACE-ME",
+  "source_id": "field-bridge-01",
+  "external_event_id": "heartbeat-000042",
+  "sequence_no": 42,
+  "connection_state": "ONLINE",
+  "observed_at": "2026-12-17T01:30:00Z",
+  "details": {
+    "firmware_version": "vendor-fw-version",
+    "battery_percent": 78.5,
+    "uptime_seconds": 18422,
+    "link_quality": 92.0,
+    "transport_state": "BRIDGE_CONNECTED"
+  }
+}

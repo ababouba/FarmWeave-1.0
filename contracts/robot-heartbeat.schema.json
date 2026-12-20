@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/robot-heartbeat.schema.json",
+  "title": "FarmWeave External Robot Heartbeat Report",
+  "description": "A normalized heartbeat report received from a local integration bridge. It is unverified external telemetry, not authenticated device identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["integration_id", "source_id", "external_event_id", "sequence_no", "connection_state", "observed_at"],
+  "properties": {
+    "integration_id": {"type": "string", "minLength": 1, "maxLength": 80},
+    "source_id": {"type": "string", "minLength": 1, "maxLength": 120},
+    "external_event_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "sequence_no": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "connection_state": {"type": "string", "enum": ["ONLINE", "DEGRADED", "OFFLINE"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "firmware_version": {"type": "string", "minLength": 1, "maxLength": 80},
+        "battery_percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "uptime_seconds": {"type": "number", "minimum": 0},
+        "link_quality": {"type": "number", "minimum": 0, "maximum": 100},
+        "transport_state": {"type": "string", "minLength": 1, "maxLength": 80},
+        "reported_device_state": {"type": "string", "minLength": 1, "maxLength": 80}
+      }
+    }
+  }
+}

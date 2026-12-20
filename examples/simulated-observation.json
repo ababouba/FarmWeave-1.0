@@ -1,0 +1,16 @@
+{
+  "observation_id": "obs-example-001",
+  "source_id": "soil-moisture-simulator-v1",
+  "asset_id": "SENSOR-SIM-001",
+  "observed_at": "2026-12-16T09:00:00Z",
+  "received_at": "2026-12-16T09:00:00Z",
+  "quantity": "soil_moisture",
+  "value": 0.21,
+  "unit": "m3/m3",
+  "location": {"frame": "farm-demo-map", "zone": "Field A / Bed 03"},
+  "calibration_ref": null,
+  "quality_flags": ["SCHEMA_VALID", "SIMULATED_SOURCE", "CALIBRATION_NOT_SUPPLIED"],
+  "provenance": {"driver": "sim.sensor.soil-moisture.v1", "version": "0.1.0", "mode": "SIMULATED"},
+  "schema_version": "1.0.0",
+  "evidence_class": "SIMULATED"
+}

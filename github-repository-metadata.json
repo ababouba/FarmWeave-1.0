@@ -1,0 +1,22 @@
+{
+  "repository_name": "FarmWeave",
+  "baseline": "0.17.2a1",
+  "description": "Vendor-neutral, human-governed multi-agent orchestration foundation for heterogeneous smart farms, with sensor/robot adapter contracts, evidence tracking, model routing and a local simulator.",
+  "topics": [
+    "smart-farming",
+    "agriculture",
+    "multi-agent-systems",
+    "robotics",
+    "farm-automation",
+    "iot",
+    "sensor-integration",
+    "robotics-orchestration",
+    "python",
+    "sqlite",
+    "openrouter",
+    "model-gateway"
+  ],
+  "license": "Apache-2.0",
+  "prerelease": true,
+  "tag": "v0.17.2a1"
+}

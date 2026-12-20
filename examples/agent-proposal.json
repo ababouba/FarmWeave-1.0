@@ -1,0 +1,12 @@
+{
+  "proposal_id": "proposal-example-001",
+  "agent_id": "farmweave.inspection-agent",
+  "observation_id": "obs-example-001",
+  "triggered": true,
+  "requires_human_approval": true,
+  "authority": "ADVISORY_ONLY",
+  "recommended_skill": "inspect_zone",
+  "target_asset_id": "UGV-SIM-001",
+  "reason": "Illustrative demo rule proposed a bounded visual inspection.",
+  "evidence_class": "SIMULATED"
+}

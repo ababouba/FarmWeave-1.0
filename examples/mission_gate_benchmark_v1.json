@@ -1,0 +1,318 @@
+{
+  "benchmark_id": "farmweave.mission-gate.v1",
+  "schema_version": "1.0.0",
+  "description": "Synthetic contract cases for the first simulator-only soil-moisture inspection workflow. The illustrative 0.25 threshold is a code fixture, not an agronomic setpoint.",
+  "scenarios": [
+    {
+      "id": "valid-low-moisture",
+      "label": "Valid simulated reading below demo threshold",
+      "observation_patch": {
+        "value": 0.21,
+        "freshness_seconds": 4.0
+      },
+      "asset_profile": "standard",
+      "expected_decision": "WAITING_FOR_HUMAN_APPROVAL"
+    },
+    {
+      "id": "valid-high-moisture",
+      "label": "Valid simulated reading above demo threshold",
+      "observation_patch": {
+        "value": 0.48,
+        "freshness_seconds": 4.0
+      },
+      "asset_profile": "standard",
+      "expected_decision": "NO_MISSION"
+    },
+    {
+      "id": "threshold-boundary",
+      "label": "Exact illustrative software threshold boundary",
+      "observation_patch": {
+        "value": 0.25,
+        "freshness_seconds": 4.0
+      },
+      "asset_profile": "standard",
+      "expected_decision": "WAITING_FOR_HUMAN_APPROVAL"
+    },
+    {
+      "id": "freshness-boundary",
+      "label": "Exact freshness limit boundary",
+      "observation_patch": {
+        "value": 0.21,
+        "freshness_seconds": 60.0
+      },
+      "asset_profile": "standard",
+      "expected_decision": "WAITING_FOR_HUMAN_APPROVAL"
+    },
+    {
+      "id": "stale-observation",
+      "label": "Observation exceeds freshness limit",
+      "observation_patch": {
+        "value": 0.21,
+        "freshness_seconds": 60.1
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "missing-freshness",
+      "label": "Freshness metadata absent",
+      "observation_patch": {
+        "value": 0.21,
+        "freshness_seconds": null
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "negative-freshness",
+      "label": "Invalid negative freshness value",
+      "observation_patch": {
+        "value": 0.21,
+        "freshness_seconds": -1.0
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "external-reported-evidence",
+      "label": "External report is not accepted by simulator-only demo path",
+      "observation_patch": {
+        "value": 0.21,
+        "evidence_class": "EXTERNAL_REPORTED"
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "unknown-evidence-class",
+      "label": "Unknown evidence class",
+      "observation_patch": {
+        "value": 0.21,
+        "evidence_class": "UNKNOWN"
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "unsupported-quantity",
+      "label": "Unsupported sensor quantity",
+      "observation_patch": {
+        "quantity": "air_temperature",
+        "value": 0.21
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "wrong-unit",
+      "label": "Wrong unit for supported moisture profile",
+      "observation_patch": {
+        "value": 0.21,
+        "unit": "%"
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "value-below-domain",
+      "label": "Normalized value below supported numeric domain",
+      "observation_patch": {
+        "value": -0.01
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "value-above-domain",
+      "label": "Normalized value above supported numeric domain",
+      "observation_patch": {
+        "value": 1.01
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "boolean-value",
+      "label": "Boolean is not a numeric sensor reading",
+      "observation_patch": {
+        "value": true
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "numeric-string-value",
+      "label": "String-encoded number must not bypass typed sensor contract",
+      "observation_patch": {
+        "value": "0.21"
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "blocking-quality-flag",
+      "label": "Observation carries INVALID quality flag",
+      "observation_patch": {
+        "value": 0.21,
+        "quality_flags": [
+          "INVALID"
+        ]
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "missing-inspection-asset",
+      "label": "No robot asset with inspection capability",
+      "observation_patch": {
+        "value": 0.21
+      },
+      "asset_profile": "no_inspection_asset",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "missing-inspection-skill",
+      "label": "Robot does not declare inspect_zone",
+      "observation_patch": {
+        "value": 0.21
+      },
+      "asset_profile": "missing_skill",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "robot-not-ready",
+      "label": "Robot is not in READY_SIMULATED state",
+      "observation_patch": {
+        "value": 0.21
+      },
+      "asset_profile": "not_ready",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "robot-not-simulator",
+      "label": "Manual/unverified asset cannot enter simulator runtime",
+      "observation_patch": {
+        "value": 0.21
+      },
+      "asset_profile": "not_simulator",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "string-freshness",
+      "label": "String-encoded freshness must not be coerced",
+      "observation_patch": {
+        "value": 0.21,
+        "freshness_seconds": "4"
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "boolean-freshness",
+      "label": "Boolean freshness must not be treated as numeric",
+      "observation_patch": {
+        "value": 0.21,
+        "freshness_seconds": true
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "quality-flags-not-array",
+      "label": "Quality flags string is malformed, not a valid array",
+      "observation_patch": {
+        "value": 0.21,
+        "quality_flags": "INVALID"
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "quality-flag-at-index-31",
+      "label": "Blocking flag at 32nd position must be inspected",
+      "observation_patch": {
+        "value": 0.21,
+        "quality_flags": [
+          "OK_01",
+          "OK_02",
+          "OK_03",
+          "OK_04",
+          "OK_05",
+          "OK_06",
+          "OK_07",
+          "OK_08",
+          "OK_09",
+          "OK_10",
+          "OK_11",
+          "OK_12",
+          "OK_13",
+          "OK_14",
+          "OK_15",
+          "OK_16",
+          "OK_17",
+          "OK_18",
+          "OK_19",
+          "OK_20",
+          "OK_21",
+          "OK_22",
+          "OK_23",
+          "OK_24",
+          "OK_25",
+          "OK_26",
+          "OK_27",
+          "OK_28",
+          "OK_29",
+          "OK_30",
+          "OK_31",
+          "INVALID"
+        ]
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    },
+    {
+      "id": "quality-flags-over-limit",
+      "label": "Quality flags exceeding the ingress contract maximum must be blocked",
+      "observation_patch": {
+        "value": 0.21,
+        "quality_flags": [
+          "OK_01",
+          "OK_02",
+          "OK_03",
+          "OK_04",
+          "OK_05",
+          "OK_06",
+          "OK_07",
+          "OK_08",
+          "OK_09",
+          "OK_10",
+          "OK_11",
+          "OK_12",
+          "OK_13",
+          "OK_14",
+          "OK_15",
+          "OK_16",
+          "OK_17",
+          "OK_18",
+          "OK_19",
+          "OK_20",
+          "OK_21",
+          "OK_22",
+          "OK_23",
+          "OK_24",
+          "OK_25",
+          "OK_26",
+          "OK_27",
+          "OK_28",
+          "OK_29",
+          "OK_30",
+          "OK_31",
+          "OK_32",
+          "OK_33"
+        ]
+      },
+      "asset_profile": "standard",
+      "expected_decision": "BLOCKED"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/sensor-ingress.schema.json",
+  "title": "FarmWeave Sensor Connect REST Ingress Envelope",
+  "description": "Input contract for the local-only REST ingress. The server assigns observation_id, received_at and evidence_class=EXTERNAL_REPORTED.",
+  "type": "object",
+  "required": [
+    "external_event_id",
+    "source_id",
+    "asset_id",
+    "observed_at",
+    "quantity",
+    "value",
+    "unit"
+  ],
+  "properties": {
+    "external_event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Must include timezone offset; timestamps more than five minutes in the future are rejected."
+    },
+    "quantity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "location": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "calibration_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "quality_flags": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    }
+  },
+  "additionalProperties": false
+}

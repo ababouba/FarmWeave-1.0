@@ -1,0 +1,8 @@
+FarmWeave
+Copyright 2026 FarmWeave Project contributors
+
+The original FarmWeave source code, documentation and SVG application marks in this repository are offered under the Apache License, Version 2.0, subject to the terms in LICENSE.
+
+Third-party libraries, provider APIs, model names, external service names and other independently licensed materials remain subject to their respective licenses and terms. This repository does not grant trademark rights in third-party names or services.
+
+The repository intentionally excludes reference-only raster/style materials whose redistribution rights were not documented in the supplied baseline package.

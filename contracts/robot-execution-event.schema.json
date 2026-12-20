@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/robot-execution-event.schema.json",
+  "title": "FarmWeave Internal Robot Execution Event",
+  "description": "Internal event shape consumed from an explicitly allowlisted in-process RobotAdapter. This is not an authenticated public device-ingress envelope.",
+  "type": "object",
+  "required": ["id", "sequence_no", "state", "occurred_at", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "Stable event identifier scoped to the command and adapter."
+    },
+    "sequence_no": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "One-based contiguous sequence number for this command."
+    },
+    "state": {
+      "type": "string",
+      "enum": ["RUNNING", "COMPLETED", "FAILED"],
+      "description": "Execution state; the runtime validator also checks the transition from the prior mission state."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 64,
+      "description": "Timezone-aware event timestamp. The runtime additionally enforces command-relative chronology and future-clock bounds."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Strict JSON object capped at 16 KiB by the runtime validator."
+    }
+  }
+}

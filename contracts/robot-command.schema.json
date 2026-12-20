@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/robot-command.schema.json",
+  "title": "FarmWeave High-level Robot Task Command",
+  "type": "object",
+  "required": ["command_id", "mission_id", "task_id", "asset_id", "adapter_id", "skill", "expires_at", "idempotency_key", "authority"],
+  "properties": {
+    "command_id": {"type": "string"},
+    "mission_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "asset_id": {"type": "string"},
+    "adapter_id": {"type": "string"},
+    "skill": {"type": "string", "const": "inspect_zone"},
+    "parameters": {"type": "object"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "idempotency_key": {"type": "string"},
+    "authority": {"const": "HUMAN_APPROVED"}
+  },
+  "additionalProperties": false
+}

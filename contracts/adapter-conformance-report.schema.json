@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/adapter-conformance-report.schema.json",
+  "title": "FarmWeave Read-only Adapter Conformance Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["adapter_id", "asset_id", "execution_mode", "status", "checks_passed", "checks_total", "checks", "dispatch_invoked", "transport_connection_opened", "execution_authorized", "physical_device_verified", "limitations"],
+  "properties": {
+    "adapter_id": {"type": ["string", "null"]},
+    "asset_id": {"type": ["string", "null"]},
+    "execution_mode": {"type": "string"},
+    "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+    "checks_passed": {"type": "integer", "minimum": 0},
+    "checks_total": {"type": "integer", "minimum": 1},
+    "checks": {"type": "array", "items": {"type": "object", "required": ["key", "status", "detail"], "properties": {"key": {"type": "string"}, "status": {"type": "string", "enum": ["PASS", "FAIL"]}, "detail": {"type": "string", "maxLength": 240}}, "additionalProperties": false}},
+    "dispatch_invoked": {"const": false},
+    "transport_connection_opened": {"const": false},
+    "execution_authorized": {"const": false},
+    "physical_device_verified": {"const": false},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

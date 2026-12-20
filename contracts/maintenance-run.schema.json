@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/maintenance-run.schema.json",
+  "title": "FarmWeave Maintenance Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "trigger_source", "status", "started_at", "completed_at", "duration_ms", "expired_count", "error_code", "error_message"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "trigger_source": {"enum": ["SCHEDULED", "MANUAL"]},
+    "status": {"enum": ["RUNNING", "SUCCEEDED", "FAILED", "INTERRUPTED"]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": ["string", "null"], "format": "date-time"},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "expired_count": {"type": "integer", "minimum": 0},
+    "error_code": {"type": ["string", "null"]},
+    "error_message": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmweave.local/contracts/asset-record.schema.json",
+  "title": "FarmWeave Asset Record",
+  "type": "object",
+  "required": ["id", "name", "asset_type", "integration_mode", "status", "capabilities"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string", "minLength": 1},
+    "asset_type": {"enum": ["sensor", "ground_robot", "uav", "tractor", "robotic_arm", "fixed_automation", "other"]},
+    "integration_mode": {"enum": ["simulator", "manual_only", "read_only", "adapter"]},
+    "status": {"type": "string"},
+    "capabilities": {"type": "array", "items": {"type": "string"}},
+    "location": {"type": ["string", "null"]},
+    "source_label": {"type": "string"}
+  },
+  "additionalProperties": true
+}
