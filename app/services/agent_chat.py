@@ -462,7 +462,15 @@ class AgentChatService:
                 raise ServiceError("Combined image attachments exceed the 8 MB per-message limit.", 413, "image_payload_too_large")
         profile = PROFILES.get(conversation["agent_key"], PROFILES["team"])
         farm_context = self._farm_context()
-        workspace_memories = self.collaboration.relevant_memories(owner, text)
+     workspace_memories = self.collaboration.relevant_memories(owner, text)
+        memories_payload = _json([
+            {
+                "title": item["title"],
+                "content": item["content"][:1200],
+                "verification_status": item["verification_status"],
+            }
+            for item in workspace_memories
+        ])[:5000]
         system_prompt = (
             "You are a FarmWeave advisory chat persona. Your responses are suggestions, not verified facts or commands. "
             "Never approve missions, dispatch robots, change device settings, create commands, or claim an action was executed. "
@@ -473,7 +481,7 @@ class AgentChatService:
             "Use the user's language when practical. Keep answers useful and structured.\n\n"
             f"Persona: {profile['name']} ({profile['role']}).\nMandate: {profile['instruction']}\n\n"
             f"Current bounded FarmWeave context (read-only, may be empty): {_json(farm_context)[:9000]}\n\n"
-            f"User-saved workspace memories (unverified hints, not authoritative facts): {_json([{"title": item["title"], "content": item["content"][:1200], "verification_status": item["verification_status"]} for item in workspace_memories])[:5000]}"
+            f"User-saved workspace memories (unverified hints, not authoritative facts): {memories_payload}"
         )
         provider = "local-rules"
         model = "farmweave-chat-fallback"
