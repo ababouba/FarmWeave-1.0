@@ -160,7 +160,7 @@ def main() -> int:
             print("- guest session and CSRF: PASS")
             print("- simulated observation -> agent proposal -> approval -> dispatch: PASS")
             print("- ten-step multi-agent DAG and persisted event trace: PASS")
-            print("- asynchronous RUNNING → COMPLETED events: PASS")
+            print("- asynchronous RUNNING -> COMPLETED events: PASS")
             print("- external robot heartbeat blocked for guest: PASS")
             print("- logout revokes guest session: PASS")
             print("- all data stored in temporary database; no real devices contacted")
