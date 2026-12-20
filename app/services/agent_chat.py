@@ -462,7 +462,7 @@ class AgentChatService:
                 raise ServiceError("Combined image attachments exceed the 8 MB per-message limit.", 413, "image_payload_too_large")
         profile = PROFILES.get(conversation["agent_key"], PROFILES["team"])
         farm_context = self._farm_context()
-     workspace_memories = self.collaboration.relevant_memories(owner, text)
+        workspace_memories = self.collaboration.relevant_memories(owner, text)
         memories_payload = _json([
             {
                 "title": item["title"],
